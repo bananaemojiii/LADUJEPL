@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <title>Przekierowanie… — ŁADUJE.PL</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="go">
+  <p id="msg">Przekierowujemy do partnera…</p>
+  <script>
+    // Partner (affiliate) links. Only keys listed here can be redirected to,
+    // so the page cannot be abused as an open redirect.
+    // Replace the URLs with your real affiliate links when you have them.
+    const PARTNERS = {
+      karta:        "https://example.com/?ref=ladujepl-karta",
+      wallbox:      "https://example.com/?ref=ladujepl-wallbox",
+      ubezpieczenie:"https://example.com/?ref=ladujepl-ubezpieczenie",
+      leasing:      "https://example.com/?ref=ladujepl-leasing"
+    };
+    const key = new URLSearchParams(location.search).get("p");
+    const url = PARTNERS[key];
+    if (url) {
+      // Hook for click tracking (e.g. Google Analytics / Plausible event) goes here.
+      location.replace(url);
+    } else {
+      document.getElementById("msg").innerHTML = 'Nieznany link. <a href="./">Wróć na stronę główną</a>';
+    }
+  </script>
+</body>
+</html>

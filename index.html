@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ŁADUJE.PL — wszystkie ładowarki samochodów elektrycznych w Polsce</title>
+  <meta name="description" content="Mapa i katalog stacji ładowania samochodów elektrycznych w Polsce. Szukaj po mieście, typie złącza i mocy.">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- ANALITYKA: wklej tu skrypt Plausible lub Google Analytics 4, np.:
+  <script defer data-domain="laduje.pl" src="https://plausible.io/js/script.js"></script>
+  js/track.js automatycznie wyśle do niego źródło wizyty (UTM) i kliknięcia w oferty. -->
+  <!-- REKLAMY: tu wklej skrypt Google AdSense (lub innej sieci), np.:
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXX" crossorigin="anonymous"></script>
+  -->
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="./">ŁADUJE<span>.PL</span></a>
+    <nav>
+      <a href="#mapa">Mapa</a>
+      <a href="#lista">Stacje</a>
+      <a href="#pomoc">Pomoc</a>
+      <a href="#partnerzy">Oferty</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Wszystko o ładowaniu auta w Polsce</h1>
+    <p>Znajdź stację, sprawdź złącze i moc, rozwiąż problem z ładowaniem — w jednym miejscu.</p>
+    <form id="filters" class="filters">
+      <input id="q" type="search" placeholder="Miasto, adres lub nazwa stacji…" aria-label="Szukaj">
+      <select id="connector" aria-label="Złącze">
+        <option value="">Każde złącze</option>
+        <option>CCS</option>
+        <option>Type 2</option>
+        <option>CHAdeMO</option>
+      </select>
+      <select id="power" aria-label="Moc">
+        <option value="0">Dowolna moc</option>
+        <option value="22">22 kW+</option>
+        <option value="50">50 kW+</option>
+        <option value="150">150 kW+ (szybkie)</option>
+      </select>
+    </form>
+  </section>
+
+  <div class="ad ad-banner" data-ad-slot="top-banner">Reklama 728×90</div>
+
+  <main class="layout">
+    <section id="mapa" class="map-wrap">
+      <div id="map"></div>
+    </section>
+
+    <aside class="side">
+      <h2 id="lista">Stacje <small id="count"></small></h2>
+      <ul id="stations" class="stations"></ul>
+      <div class="ad ad-box" data-ad-slot="sidebar">Reklama 300×250</div>
+    </aside>
+  </main>
+
+  <section id="pomoc" class="partners help">
+    <h2>Problem z ładowaniem? Pomożemy.</h2>
+    <div class="cards">
+      <details class="card"><summary><strong>Ładowarka nie działa</strong></summary>
+        <span>Sprawdź kod błędu na ekranie, spróbuj innego złącza, zadzwoń na infolinię operatora (numer jest na słupku). Zgłoś awarię u nas, żeby ostrzec innych kierowców.</span></details>
+      <details class="card"><summary><strong>Które złącze pasuje do mojego auta?</strong></summary>
+        <span>Większość nowych aut w Europie: <b>Type 2</b> (AC, wolniej) i <b>CCS</b> (DC, szybko). Starsze Nissany i Mitsubishi: <b>CHAdeMO</b>.</span></details>
+      <details class="card"><summary><strong>Ile kosztuje ładowanie?</strong></summary>
+        <span>Cena zależy od operatora i mocy. DC jest zwykle droższe niż AC. Abonament lub aplikacja operatora często obniża cenę za kWh.</span></details>
+      <details class="card"><summary><strong>Karta lub aplikacja nie działa</strong></summary>
+        <span>Wiele stacji przyjmuje płatność kartą zbliżeniową lub przez kod QR. Warto mieć 2–3 aplikacje operatorów jako plan awaryjny.</span></details>
+    </div>
+  </section>
+
+  <section id="partnerzy" class="partners">
+    <h2>Oferty dla kierowców EV</h2>
+    <p class="note">Linki partnerskie — możemy otrzymać prowizję, gdy z nich skorzystasz.</p>
+    <div class="cards">
+      <a class="card" href="go.html?p=karta" rel="sponsored nofollow">
+        <strong>Karty i aplikacje do ładowania</strong>
+        <span>Porównaj abonamenty i ceny za kWh</span>
+      </a>
+      <a class="card" href="go.html?p=wallbox" rel="sponsored nofollow">
+        <strong>Domowe wallboxy</strong>
+        <span>Ładowarka w garażu z montażem</span>
+      </a>
+      <a class="card" href="go.html?p=ubezpieczenie" rel="sponsored nofollow">
+        <strong>Ubezpieczenie auta elektrycznego</strong>
+        <span>OC/AC dla EV — porównywarka</span>
+      </a>
+      <a class="card" href="go.html?p=leasing" rel="sponsored nofollow">
+        <strong>Leasing i wynajem EV</strong>
+        <span>Elektryk od ręki dla firm i osób prywatnych</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p><strong>Dane demonstracyjne.</strong> Stacje na mapie są przykładowe, do czasu podłączenia oficjalnych danych z EIPA (UDT).</p>
+    <p>© <span id="year"></span> ŁADUJE.PL · Mapa: © współtwórcy OpenStreetMap</p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/track.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
