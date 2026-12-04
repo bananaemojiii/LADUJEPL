@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ŁADUJE.PL — wszystkie ładowarki samochodów elektrycznych w Polsce</title>
-  <meta name="description" content="Mapa ponad 2800 stacji ładowania aut elektrycznych w Polsce. Najbliższa ładowarka, odległość, oceny i opinie kierowców.">
+  <title>ŁADUJE.PL — ile potrwa i ile kosztuje ładowanie auta? Kalkulator i mapa ładowarek</title>
+  <meta name="description" content="Kalkulator czasu i kosztu ładowania auta elektrycznego oraz mapa ponad 2800 stacji ładowania aut elektrycznych w Polsce. Najbliższa ładowarka, odległość, oceny i opinie kierowców.">
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
@@ -22,18 +22,80 @@
   <header class="top">
     <a class="logo" href="./"><img src="img/logo.svg" alt="" width="32" height="32"><span>ŁADUJE<b>.PL</b></span></a>
     <nav>
-      <a href="#mapa">Mapa</a>
+      <a href="#kalkulator">Kalkulator</a>
+      <a href="#gdzie">Gdzie ładować</a>
       <a href="ranking.html">Ranking</a>
       <a href="#pomoc">Pomoc</a>
-      <a href="#partnerzy">Oferty</a>
       <a class="nav-cta" href="reklama.html">Reklamuj się</a>
     </nav>
   </header>
 
-  <section class="hero">
-    <div class="hero-text">
+  <!-- ===== Charging time & cost calculator (main section) ===== -->
+  <section id="kalkulator" class="calc">
+    <div class="calc-main">
+      <p class="kicker">// kalkulator ładowania</p>
+      <h1>Ile potrwa i ile kosztuje ładowanie auta?</h1>
+      <div class="results">
+        <div class="res-main"><small>Czas ładowania</small><output id="c-time">–</output></div>
+        <div><small>Koszt</small><output id="c-cost">–</output></div>
+        <div><small>Zasięg</small><output id="c-range">–</output></div>
+      </div>
+      <div class="car-art" aria-hidden="true"><svg id="car-svg" viewBox="0 0 160 70" shape-rendering="crispEdges"></svg></div>
+      <p class="plug-row">
+        <label for="c-start">Podłączam o</label>
+        <input id="c-start" type="time" value="21:00">
+        <span id="c-ready"></span>
+      </p>
+    </div>
+
+    <form id="calc-form" class="calc-panel" autocomplete="off">
+      <label class="lbl" for="c-car">Samochód</label>
+      <select id="c-car"></select>
+      <div class="car-spec">
+        <label>Bateria <input id="c-kwh" type="number" min="10" max="200" step="0.1"> kWh</label>
+        <label>Zużycie <input id="c-cons" type="number" min="8" max="40" step="0.1"> kWh/100 km</label>
+      </div>
+      <div class="sliders">
+        <div>
+          <div class="sl-head"><span>Bateria teraz</span><b id="c-from-v">20%</b></div>
+          <input id="c-from" type="range" min="0" max="95" step="5" value="20" class="range from">
+        </div>
+        <div>
+          <div class="sl-head"><span>Ładuję do</span><b id="c-to-v">80%</b></div>
+          <input id="c-to" type="range" min="5" max="100" step="5" value="80" class="range to">
+        </div>
+      </div>
+      <p class="lbl">Gdzie ładujesz?</p>
+      <ul id="c-opts" class="opts"></ul>
+    </form>
+  </section>
+
+  <section id="ceny" class="prices">
+    <div class="prices-head">
+      <h2>Wpisz swoje ceny</h2>
+      <button type="button" id="c-copy" class="btn ghost">Kopiuj link do wyniku</button>
+    </div>
+    <div class="price-grid">
+      <label>Prąd w domu, zł/kWh<input id="p-home" type="number" step="0.01" min="0"></label>
+      <label>Stacja AC, zł/kWh<input id="p-ac" type="number" step="0.01" min="0"></label>
+      <label>Stacja DC 50 kW, zł/kWh<input id="p-dc50" type="number" step="0.01" min="0"></label>
+      <label>Stacja DC 150 kW, zł/kWh<input id="p-dc150" type="number" step="0.01" min="0"></label>
+      <label>Benzyna, zł/l<input id="p-pb" type="number" step="0.01" min="0"></label>
+    </div>
+    <div class="presets">
+      <button type="button" class="btn ghost" data-preset="g11">Dom: taryfa G11</button>
+      <button type="button" class="btn ghost" data-preset="g12">Dom: G12, tańsza strefa</button>
+      <button type="button" class="btn ghost" data-preset="reset">Przywróć wszystkie</button>
+    </div>
+    <p id="c-compare" class="compare"></p>
+    <p class="note">Wynik jest szacunkowy. Ceny domyślne to przybliżone stawki brutto, a dane aut są przybliżone. Ceny na stacjach różnią się
+      w zależności od operatora, abonamentu i opłat za postój. Szybkie ładowanie DC zwalnia powyżej 80%, co uwzględniamy w przybliżeniu.</p>
+  </section>
+
+  <section id="gdzie" class="where">
+    <div>
       <p class="kicker">// <span id="total">2800+</span> stacji w całej Polsce</p>
-      <h1>Wszystko o ładowaniu auta w&nbsp;Polsce</h1>
+      <h2>Gdzie naładować?</h2>
       <p>Najbliższa ładowarka, odległość i czas dojazdu, oceny kierowców — w jednym miejscu.</p>
     </div>
     <img class="hero-gif" src="img/laduje-y2k.gif" alt="Animacja: ładowanie samochodu elektrycznego — ŁADUJE.PL" width="480" height="270">
@@ -166,5 +228,6 @@
   <script src="js/track.js"></script>
   <script src="js/geo.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/calc.js"></script>
 </body>
 </html>

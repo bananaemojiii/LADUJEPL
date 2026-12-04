@@ -14,10 +14,11 @@ Without `DATABASE_URL`, reviews are kept in memory and reset when the server res
 
 ## Structure
 - `server.js`: Express server. Serves `public/` and the reviews API.
-- `public/index.html`: map, filters, "Blisko mnie" (near me), recommended stations, station details with reviews
+- `public/index.html`: charging time & cost calculator (main section), then map, filters, "Blisko mnie" (near me), recommended stations, station details with reviews
 - `public/ranking.html`: leaderboard (top stations and top reviewers)
 - `public/reklama.html`: "advertise with us" page for companies
 - `public/go.html`: partner-link redirect, whitelisted keys only (`go.html?p=wallbox`)
+- `public/js/calc.js`: the calculator. Car specs (`CARS`), charging options (`OPTS`) and default prices (`DEFAULT_PRICES`) are at the top. State is kept in the URL for sharing.
 - `public/js/geo.js`: distance and drive-time estimate from the user's location, Google Maps links
 - `public/js/track.js`: traffic source (UTM) and event tracking
 - `public/data/stations.json`: ~2,800 stations from OpenStreetMap (109 in Lubuskie)
