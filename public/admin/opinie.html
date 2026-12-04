@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Opinie — panel CFO · ŁADUJE.PL</title>
+  <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="../"><img src="../img/logo.svg" alt="" width="32" height="32"><span>ŁADUJE<b>.PL</b></span></a>
+    <nav>
+      <span class="admin-badge">PANEL PARTNERÓW</span>
+      <a href="partnerzy.html">Partnerzy</a>
+      <button class="btn ghost small" id="logout" hidden>Wyloguj</button>
+    </nav>
+  </header>
+
+  <!-- Login -->
+  <section id="login" class="adm-wrap login" hidden>
+    <h1>Panel partnerów</h1>
+    <p class="muted">Wpisz token administratora (zmienna <code>ADMIN_TOKEN</code> w Railway).</p>
+    <form id="login-form">
+      <input id="token" type="password" placeholder="Token administratora" autocomplete="current-password" required>
+      <button class="btn">Zaloguj</button>
+    </form>
+    <p id="login-msg" class="form-msg"></p>
+  </section>
+
+  <main id="app" class="adm-wrap" hidden>
+    <div class="adm-head">
+      <div>
+        <p class="kicker">// biuro CFO</p>
+        <h1>Opinie użytkowników</h1>
+      </div>
+      <a href="partnerzy.html" class="btn">Partnerzy</a>
+    </div>
+
+    <section class="table-scroll">
+      <table class="rank-table">
+        <thead><tr>
+          <th>Data</th>
+          <th>ID stacji</th>
+          <th>Autor</th>
+          <th>Gwiazdki</th>
+          <th>Komentarz</th>
+          <th></th>
+        </tr></thead>
+        <tbody id="rank"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- Edit dialog -->
+  <dialog id="edit" class="sheet wide">
+    <button class="close" id="edit-close" aria-label="Zamknij">✕</button>
+    <h2 id="edit-title">Usuń opinię</h2>
+    <div id="edit-text"></div>
+    <div class="edit-actions">
+      <span id="edit-msg" class="form-msg"></span>
+    </div>
+  </dialog>
+
+  <script src="opinie.js"></script>
+</body>
+</html>
