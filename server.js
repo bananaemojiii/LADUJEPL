@@ -56,6 +56,16 @@ const clean = (s, max) => String(s || "").replace(/[\u0000-\u001f\u007f]/g, " ")
 const validStation = id => /^(osm-[nwr]\d{1,15}|demo-\d{1,6})$/.test(id);
 const DAY = 24 * 3600 * 1000;
 
+// ---------- admin auth ----------
+function adminAuth(req, res, next) {
+  const token = process.env.ADMIN_TOKEN;
+  const given = (req.get("authorization") || "").replace(/^Bearer\s+/i, "");
+  const ok = token && given.length === token.length && crypto.timingSafeEqual(Buffer.from(given), Buffer.from(token));
+  if (!ok) return res.status(401).json({ error: "Brak dostępu. Podaj poprawny token administratora." });
+  res.set("Cache-Control", "no-store");
+  next();
+}
+
 // ---------- API ----------
 // Rating summary for every reviewed station: { stationId: { avg, count } }
 app.get("/api/ratings", async (req, res) => {
@@ -143,6 +153,29 @@ app.get("/api/leaderboard", async (req, res) => {
     .map(a => ({ author: a.author, reviews: a.count, stations: a.stations.size, points: a.count * 10 + a.stations.size * 5 }))
     .sort((a, b) => b.points - a.points).slice(0, 20);
   res.json({ stations, reviewers, totalReviews: all.length });
+});
+
+// Admin: get reviews (latest 200)
+app.get("/api/admin/reviews", adminAuth, async (req, res) => {
+  const rows = await query(
+    "SELECT id, station_id, author, rating, comment, created_at FROM reviews ORDER BY created_at DESC LIMIT 200",
+    [],
+    () => memory.slice().reverse().slice(0, 200).map(({ id, station_id, author, rating, comment, created_at }) => ({ id, station_id, author, rating, comment, created_at }))
+  );
+  res.json(rows);
+});
+
+// Admin: delete review
+app.delete("/api/admin/reviews/:id", adminAuth, async (req, res) => {
+  const id = parseInt(req.params.id, 10);
+  if (!db) {
+    const i = memory.findIndex(m => m.id === id);
+    if (i >= 0) { memory.splice(i, 1); return res.status(204).end(); }
+    return res.status(404).json({ error: "Nie znaleziono." });
+  }
+  const result = await db.query("DELETE FROM reviews WHERE id = $1 RETURNING id", [id]);
+  if (!result.rows.length) return res.status(404).json({ error: "Nie znaleziono." });
+  res.status(204).end();
 });
 
 // Partner pipeline (admin only)
