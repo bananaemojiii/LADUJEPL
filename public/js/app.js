@@ -291,6 +291,12 @@ Promise.all([
       els.region.value = "lubuskie";
       map.setView([52.2, 15.3], 8);
     }
+    // Filter by search query from address bar
+    const qParam = new URLSearchParams(location.search).get("q");
+    if (qParam) {
+      els.q.value = qParam;
+      document.getElementById("mapa").scrollIntoView({ behavior: "smooth" });
+    }
     render();
     const open = new URLSearchParams(location.search).get("stacja");
     if (open && byId.has(open)) openStation(byId.get(open));
