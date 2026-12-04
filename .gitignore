@@ -5,3 +5,13 @@
 .vscode/
 node_modules/
 Thumbs.db
+
+# Beads / Dolt files (added by bd init)
+.dolt/
+*.db
+.beads-credential-key
+.beads/proxieddb/
+*.gate.lock*
+
+# Obsidian vault settings (notes/ stays in the repo)
+.obsidian/
