@@ -172,6 +172,16 @@
       return render();
     }
 
+    // Wallbox partner link for home charging options
+    if (sel.o.price === "home") {
+      el.opts.appendChild(document.createElement("p"));
+      const p = el.opts.lastElementChild;
+      p.style.marginTop = "8px";
+      p.style.color = "var(--muted)";
+      p.style.fontSize = "13px";
+      p.innerHTML = `<a href="go.html?p=wallbox" rel="sponsored nofollow" target="_blank">Zamów wallbox z montażem →</a> <span class="partner-label">partner</span>`;
+    }
+
     el.time.textContent = fmtTime(sel.r.hours);
     el.cost.textContent = zl(sel.r.cost);
     el.range.textContent = `+${Math.round(sel.r.km).toLocaleString("pl-PL")} km`;

@@ -285,6 +285,7 @@ h2 { font-size: 20px; }
 .opts .o-name small { display: block; color: var(--muted); font-size: 11px; }
 .opts .o-time { font-weight: 600; white-space: nowrap; }
 .opts .o-cost { text-align: right; font-weight: 700; color: var(--volt); }
+.partner-label { color: var(--muted); font-size: 13px; }
 
 .prices { background: var(--panel); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 32px max(24px, calc((100vw - 1152px) / 2)); }
 .prices-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
