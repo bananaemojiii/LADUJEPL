@@ -1,3 +1,4 @@
 User-agent: *
 Disallow: /admin/
 Disallow: /api/
+Sitemap: https://laduje.pl/sitemap.xml
