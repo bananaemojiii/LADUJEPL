@@ -12,3 +12,6 @@ Thumbs.db
 .beads-credential-key
 .beads/proxieddb/
 *.gate.lock*
+
+# Obsidian vault settings (notes/ stays in the repo)
+.obsidian/
