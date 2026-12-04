@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ranking stacji i kierowców — ŁADUJE.PL</title>
+  <meta name="description" content="Najlepiej oceniane stacje ładowania w Polsce i najaktywniejsi kierowcy ŁADUJE.PL.">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="./"><img src="img/logo.svg" alt="" width="32" height="32"><span>ŁADUJE<b>.PL</b></span></a>
+    <nav>
+      <a href="./#mapa">Mapa</a>
+      <a href="ranking.html">Ranking</a>
+      <a class="nav-cta" href="reklama.html">Reklamuj się</a>
+    </nav>
+  </header>
+
+  <main class="adv">
+    <p class="kicker">// leaderboard</p>
+    <h1>Ranking ŁADUJE.PL</h1>
+    <p class="lead">Najlepsze stacje według kierowców i najaktywniejsi recenzenci. <span id="total"></span></p>
+
+    <div class="boards">
+      <section class="board">
+        <h2>⚡ Top stacje</h2>
+        <ol id="top-stations" class="rank"><li class="empty">Ładowanie…</li></ol>
+      </section>
+      <section class="board">
+        <h2>🏆 Top kierowcy</h2>
+        <p class="note">10 pkt za opinię, +5 pkt za każdą nową stację.</p>
+        <ol id="top-reviewers" class="rank"><li class="empty">Ładowanie…</li></ol>
+      </section>
+    </div>
+
+    <div class="contact">
+      <h2>Wejdź do rankingu</h2>
+      <p>Oceniaj stacje, na których ładujesz. Każda opinia pomaga innym kierowcom i daje Ci punkty.</p>
+      <a class="btn" href="./#mapa">Znajdź stację i oceń</a>
+    </div>
+  </main>
+
+  <footer class="foot"><p>© <span id="year"></span> ŁADUJE.PL · Dane o stacjach: © współtwórcy OpenStreetMap</p></footer>
+
+  <script src="js/track.js"></script>
+  <script>
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const stars = a => "★★★★★".slice(0, Math.round(a)) + "☆☆☆☆☆".slice(0, 5 - Math.round(a));
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    Promise.all([fetch("/api/leaderboard").then(r => r.json()), fetch("data/stations.json").then(r => r.json())])
+      .then(([lb, stations]) => {
+        const byId = new Map(stations.map(s => [s.id, s]));
+        document.getElementById("total").textContent = `Łącznie opinii: ${lb.totalReviews}.`;
+
+        const ts = document.getElementById("top-stations");
+        const rows = lb.stations.filter(x => byId.has(x.id));
+        ts.innerHTML = rows.length ? rows.map((x, i) => {
+          const s = byId.get(x.id);
+          return `<li><span class="pos">${i + 1}</span><div><a href="./?stacja=${encodeURIComponent(x.id)}">${esc(s.name)}</a>
+            <small>${esc(s.city)} · ${s.maxPowerKw ? s.maxPowerKw + " kW" : "moc ?"}</small></div>
+            <span class="score"><span class="rate">${stars(x.avg)}</span> ${x.avg.toFixed(1)} <small>(${x.count})</small></span></li>`;
+        }).join("") : `<li class="empty">Brak ocen. Oceń pierwszą stację!</li>`;
+
+        const tr = document.getElementById("top-reviewers");
+        tr.innerHTML = lb.reviewers.length ? lb.reviewers.map((r, i) =>
+          `<li><span class="pos">${i + 1}</span><div><b>${esc(r.author)}</b><small>${r.reviews} opinii · ${r.stations} stacji</small></div>
+           <span class="score">${r.points} pkt</span></li>`).join("") : `<li class="empty">Nikt jeszcze nie zdobył punktów.</li>`;
+      })
+      .catch(() => document.querySelectorAll(".rank").forEach(el => el.innerHTML = `<li class="empty">Nie udało się wczytać rankingu.</li>`));
+  </script>
+</body>
+</html>

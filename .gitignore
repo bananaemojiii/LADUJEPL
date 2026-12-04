@@ -1,7 +1,7 @@
 .DS_Store
-Thumbs.db
 .env
 .env.*
-node_modules/
-.vscode/
 .idea/
+.vscode/
+node_modules/
+Thumbs.db

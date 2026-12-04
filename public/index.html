@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ŁADUJE.PL — wszystkie ładowarki samochodów elektrycznych w Polsce</title>
+  <meta name="description" content="Mapa ponad 2800 stacji ładowania aut elektrycznych w Polsce. Najbliższa ładowarka, odległość, oceny i opinie kierowców.">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- ANALITYKA: wklej tu skrypt Plausible lub Google Analytics 4, np.:
+  <script defer data-domain="laduje.pl" src="https://plausible.io/js/script.js"></script>
+  js/track.js automatycznie wyśle do niego źródło wizyty (UTM) i kliknięcia w oferty. -->
+  <!-- REKLAMY: tu wklej skrypt Google AdSense (lub innej sieci), np.:
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXX" crossorigin="anonymous"></script>
+  -->
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="./"><img src="img/logo.svg" alt="" width="32" height="32"><span>ŁADUJE<b>.PL</b></span></a>
+    <nav>
+      <a href="#mapa">Mapa</a>
+      <a href="ranking.html">Ranking</a>
+      <a href="#pomoc">Pomoc</a>
+      <a href="#partnerzy">Oferty</a>
+      <a class="nav-cta" href="reklama.html">Reklamuj się</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <p class="kicker">// <span id="total">2800+</span> stacji w całej Polsce</p>
+      <h1>Wszystko o ładowaniu auta w&nbsp;Polsce</h1>
+      <p>Najbliższa ładowarka, odległość i czas dojazdu, oceny kierowców — w jednym miejscu.</p>
+    </div>
+    <img class="hero-gif" src="img/laduje-y2k.gif" alt="Animacja: ładowanie samochodu elektrycznego — ŁADUJE.PL" width="480" height="270">
+  </section>
+
+  <form id="filters" class="filters">
+    <button type="button" id="near" class="btn btn-near">◎ Blisko mnie</button>
+    <input id="q" type="search" placeholder="Miasto, adres, operator…" aria-label="Szukaj">
+    <select id="region" aria-label="Region">
+      <option value="">Cała Polska</option>
+      <option value="lubuskie">Lubuskie</option>
+    </select>
+    <select id="connector" aria-label="Złącze">
+      <option value="">Każde złącze</option>
+      <option>CCS</option>
+      <option>Type 2</option>
+      <option>CHAdeMO</option>
+      <option>Tesla</option>
+    </select>
+    <select id="power" aria-label="Moc">
+      <option value="0">Dowolna moc</option>
+      <option value="22">22 kW+</option>
+      <option value="50">50 kW+</option>
+      <option value="150">150 kW+</option>
+    </select>
+  </form>
+  <p id="geo-msg" class="geo-msg" hidden></p>
+
+  <a class="ad ad-banner house-ad" data-ad-slot="top-banner" href="reklama.html">
+    <strong>Twoja reklama tutaj</strong>
+    <span>Dotrzyj do kierowców aut elektrycznych w całej Polsce →</span>
+  </a>
+
+  <main class="layout">
+    <section id="mapa" class="map-wrap">
+      <div id="map"></div>
+    </section>
+
+    <aside class="side">
+      <div id="recommended" class="recommended" hidden>
+        <h2>★ Polecane</h2>
+        <ul id="rec-list" class="stations compact"></ul>
+      </div>
+      <h2 id="lista">Stacje <small id="count"></small></h2>
+      <ul id="stations" class="stations"></ul>
+      <a class="ad ad-box house-ad" data-ad-slot="sidebar" href="reklama.html">
+        <strong>Masz stację, wallbox lub usługę dla EV?</strong>
+        <span>Wyróżnij ją na ŁADUJE.PL</span>
+        <em>Reklamuj się →</em>
+      </a>
+    </aside>
+  </main>
+
+  <!-- Station detail: info, distance, rating and reviews -->
+  <dialog id="station-dialog" class="sheet">
+    <button class="close" id="close-dialog" aria-label="Zamknij">✕</button>
+    <div id="station-detail"></div>
+    <h3>Opinie kierowców</h3>
+    <ul id="reviews" class="reviews"></ul>
+    <form id="review-form" class="review-form">
+      <h3>Oceń tę stację</h3>
+      <div class="stars-input" role="radiogroup" aria-label="Ocena">
+        <input type="radio" name="rating" id="r5" value="5"><label for="r5" title="5">★</label>
+        <input type="radio" name="rating" id="r4" value="4"><label for="r4" title="4">★</label>
+        <input type="radio" name="rating" id="r3" value="3"><label for="r3" title="3">★</label>
+        <input type="radio" name="rating" id="r2" value="2"><label for="r2" title="2">★</label>
+        <input type="radio" name="rating" id="r1" value="1"><label for="r1" title="1">★</label>
+      </div>
+      <input name="author" maxlength="40" placeholder="Twój nick" required>
+      <textarea name="comment" maxlength="1000" rows="3" placeholder="Jak poszło ładowanie? Działało? Ile kosztowało? Co jest w pobliżu?"></textarea>
+      <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit">Dodaj opinię</button>
+      <p id="review-msg" class="form-msg"></p>
+    </form>
+  </dialog>
+
+  <section id="pomoc" class="partners help">
+    <h2>Problem z ładowaniem? Pomożemy.</h2>
+    <div class="cards">
+      <details class="card"><summary><strong>Ładowarka nie działa</strong></summary>
+        <span>Sprawdź kod błędu na ekranie, spróbuj innego złącza, zadzwoń na infolinię operatora (numer jest na słupku). Napisz opinię przy stacji, żeby ostrzec innych kierowców.</span></details>
+      <details class="card"><summary><strong>Które złącze pasuje do mojego auta?</strong></summary>
+        <span>Większość nowych aut w Europie: <b>Type 2</b> (AC, wolniej) i <b>CCS</b> (DC, szybko). Starsze Nissany i Mitsubishi: <b>CHAdeMO</b>.</span></details>
+      <details class="card"><summary><strong>Ile kosztuje ładowanie?</strong></summary>
+        <span>Cena zależy od operatora i mocy. DC jest zwykle droższe niż AC. Abonament lub aplikacja operatora często obniża cenę za kWh.</span></details>
+      <details class="card"><summary><strong>Karta lub aplikacja nie działa</strong></summary>
+        <span>Wiele stacji przyjmuje płatność kartą zbliżeniową lub przez kod QR. Warto mieć 2–3 aplikacje operatorów jako plan awaryjny.</span></details>
+    </div>
+  </section>
+
+  <section id="partnerzy" class="partners">
+    <h2>Oferty dla kierowców EV</h2>
+    <p class="note">Linki partnerskie — możemy otrzymać prowizję, gdy z nich skorzystasz.</p>
+    <div class="cards">
+      <a class="card" href="go.html?p=karta" rel="sponsored nofollow">
+        <strong>Karty i aplikacje do ładowania</strong>
+        <span>Porównaj abonamenty i ceny za kWh</span>
+      </a>
+      <a class="card" href="go.html?p=wallbox" rel="sponsored nofollow">
+        <strong>Domowe wallboxy</strong>
+        <span>Ładowarka w garażu z montażem</span>
+      </a>
+      <a class="card" href="go.html?p=ubezpieczenie" rel="sponsored nofollow">
+        <strong>Ubezpieczenie auta elektrycznego</strong>
+        <span>OC/AC dla EV — porównywarka</span>
+      </a>
+      <a class="card" href="go.html?p=leasing" rel="sponsored nofollow">
+        <strong>Leasing i wynajem EV</strong>
+        <span>Elektryk od ręki dla firm i osób prywatnych</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="advertise-strip">
+    <div>
+      <h2>Reklamuj się na ŁADUJE.PL</h2>
+      <p>Operatorzy ładowarek, instalatorzy wallboxów, dealerzy EV, ubezpieczyciele — pokaż się kierowcom, którzy właśnie szukają ładowania.</p>
+    </div>
+    <a class="btn" href="reklama.html">Zobacz pakiety reklamowe</a>
+  </section>
+
+  <footer class="foot">
+    <p>Dane o stacjach: © współtwórcy <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL). Mogą być niepełne — sprawdź u operatora przed wyjazdem.</p>
+    <p>Odległość i czas dojazdu są szacunkowe. Dokładną trasę pokazuje Google Maps.</p>
+    <p>© <span id="year"></span> ŁADUJE.PL</p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="js/track.js"></script>
+  <script src="js/geo.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

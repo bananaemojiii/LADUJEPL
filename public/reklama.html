@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reklamuj się — ŁADUJE.PL</title>
+  <meta name="description" content="Reklama dla firm z branży elektromobilności: operatorzy ładowarek, wallboxy, dealerzy EV, ubezpieczenia. Dotrzyj do kierowców aut elektrycznych w Polsce.">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="./"><img src="img/logo.svg" alt="" width="32" height="32"><span>ŁADUJE<b>.PL</b></span></a>
+    <nav>
+      <a href="./#mapa">Mapa</a>
+      <a href="ranking.html">Ranking</a>
+      <a href="./#pomoc">Pomoc</a>
+      <a class="nav-cta" href="reklama.html">Reklamuj się</a>
+    </nav>
+  </header>
+
+  <main class="adv">
+    <h1>Reklamuj się na ŁADUJE.PL</h1>
+    <p class="lead">Pokaż swoją firmę kierowcom aut elektrycznych dokładnie wtedy, gdy szukają ładowania, sprzętu lub pomocy.</p>
+
+    <div class="stats">
+      <div class="stat"><b>Kierowcy EV</b><span>Odwiedzają nas, bo jeżdżą elektrykiem albo planują go kupić.</span></div>
+      <div class="stat"><b>2800+ stacji</b><span>Cała Polska: miasta, trasy, autostrady. Możliwe kampanie lokalne, np. Lubuskie.</span></div>
+      <div class="stat"><b>Konkretna intencja</b><span>Szukają stacji, ładowarki domowej, ubezpieczenia, leasingu.</span></div>
+      <div class="stat"><b>Przejrzyste wyniki</b><span>Raport wyświetleń i kliknięć po każdej kampanii.</span></div>
+    </div>
+
+    <h2>Dla kogo?</h2>
+    <p>Operatorzy sieci ładowania · instalatorzy i producenci wallboxów · dealerzy i wypożyczalnie aut elektrycznych · leasing · ubezpieczenia · fotowoltaika i magazyny energii · hotele, restauracje i sklepy z ładowarką dla gości.</p>
+
+    <h2>Pakiety</h2>
+    <div class="packages">
+      <div class="pkg">
+        <h3>Baner główny</h3>
+        <div class="size">728×90, nad mapą</div>
+        <ul>
+          <li>Widoczny dla każdego odwiedzającego</li>
+          <li>Link do Twojej strony</li>
+          <li>Raport kliknięć</li>
+        </ul>
+        <div class="price">Cena: zapytaj</div>
+      </div>
+      <div class="pkg">
+        <h3>Baner boczny</h3>
+        <div class="size">300×250, obok listy stacji</div>
+        <ul>
+          <li>Przy wynikach wyszukiwania</li>
+          <li>Możliwa kampania na wybrane miasto</li>
+          <li>Raport kliknięć</li>
+        </ul>
+        <div class="price">Cena: zapytaj</div>
+      </div>
+      <div class="pkg featured">
+        <h3>Wyróżniona stacja</h3>
+        <div class="size">Dla operatorów i obiektów z ładowarką</div>
+        <ul>
+          <li>Stacja na górze listy w swoim mieście</li>
+          <li>Logo, zdjęcia, cennik, godziny</li>
+          <li>Oznaczenie „Wyróżniona” (reklama)</li>
+        </ul>
+        <div class="price">Cena: zapytaj</div>
+      </div>
+      <div class="pkg">
+        <h3>Oferta partnerska</h3>
+        <div class="size">Sekcja „Oferty dla kierowców EV”</div>
+        <ul>
+          <li>Karta z Twoją ofertą</li>
+          <li>Model prowizyjny (CPA) lub stała opłata</li>
+          <li>Śledzenie konwersji</li>
+        </ul>
+        <div class="price">Cena: zapytaj</div>
+      </div>
+    </div>
+
+    <div class="contact">
+      <h2>Porozmawiajmy o kampanii</h2>
+      <p>Napisz, czym zajmuje się Twoja firma, jaki pakiet Cię interesuje i w jakim regionie chcesz się pokazać. Odpowiemy z cennikiem i wolnymi terminami.</p>
+      <a class="btn" id="contact-btn" href="mailto:reklama@laduje.pl?subject=Reklama%20na%20LADUJE.PL">reklama@laduje.pl</a>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p>Reklamy na ŁADUJE.PL są zawsze oznaczone. Nie przyjmujemy reklam wprowadzających kierowców w błąd.</p>
+    <p>© <span id="year"></span> ŁADUJE.PL</p>
+  </footer>
+
+  <script src="js/track.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("contact-btn").addEventListener("click", () => window.ladujeTrack("advertiser_contact"));
+  </script>
+</body>
+</html>
