@@ -54,6 +54,12 @@ A station is marked "Polecana" (recommended) once it has 3 or more reviews avera
   `python3 scripts/eipa_prices.py <folder> public/data/eipa_prices.json`. The site picks the file up automatically and shows matching stations with "✓" (real EIPA price) instead of an estimate. Tested only on sample data in EIPA's documented format, so check the first real run.
 - Partners who want real live prices and white-glove service are sent to `/reklama.html#white-glove`.
 
+## Partner pipeline (private)
+`/admin/partnerzy.html`: potential B2B partners saved in Postgres (`partners` table), with pipeline status, contacts, notes and a CFO ranking
+(risk-adjusted value = chance × monthly revenue × months of revenue in the horizon; revenue for traffic-based deals scales with monthly visits).
+Protected by the `ADMIN_TOKEN` variable on Railway; see it with `railway variables --service web --kv | grep ADMIN_TOKEN`.
+Seed partners and their CFO assumptions are in `partners.js` (inserted once, then edited in the panel).
+
 ## Station data
 Data © OpenStreetMap contributors (ODbL); the attribution must stay in the footer. Many stations have no power or connector info; these show "moc ?" and "brak danych". Next: merge in **EIPA** (UDT's official registry) for complete power, connector and price data.
 

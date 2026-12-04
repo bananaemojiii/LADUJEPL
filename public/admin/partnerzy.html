@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Partnerzy — panel CFO · ŁADUJE.PL</title>
+  <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="../"><img src="../img/logo.svg" alt="" width="32" height="32"><span>ŁADUJE<b>.PL</b></span></a>
+    <nav>
+      <span class="admin-badge">PANEL PARTNERÓW</span>
+      <button class="btn ghost small" id="logout" hidden>Wyloguj</button>
+    </nav>
+  </header>
+
+  <!-- Login -->
+  <section id="login" class="adm-wrap login" hidden>
+    <h1>Panel partnerów</h1>
+    <p class="muted">Wpisz token administratora (zmienna <code>ADMIN_TOKEN</code> w Railway).</p>
+    <form id="login-form">
+      <input id="token" type="password" placeholder="Token administratora" autocomplete="current-password" required>
+      <button class="btn">Zaloguj</button>
+    </form>
+    <p id="login-msg" class="form-msg"></p>
+  </section>
+
+  <main id="app" class="adm-wrap" hidden>
+    <div class="adm-head">
+      <div>
+        <p class="kicker">// biuro CFO</p>
+        <h1>Potencjalni partnerzy</h1>
+      </div>
+      <button class="btn" id="add">+ Dodaj partnera</button>
+    </div>
+
+    <!-- Assumptions -->
+    <section class="assume">
+      <label>Ruch na stronie / miesiąc
+        <input id="visits" type="number" min="0" step="500" value="3000">
+        <small>Szacunki przychodu są liczone dla 3000 wizyt (≈100 dziennie). Modele zależne od ruchu skalują się z tą liczbą.</small>
+      </label>
+      <label>Horyzont analizy (miesiące)
+        <input id="horizon" type="number" min="1" max="60" value="12">
+        <small>Liczymy przychód od podpisania umowy do końca horyzontu.</small>
+      </label>
+    </section>
+
+    <!-- KPIs -->
+    <section class="kpis">
+      <div class="kpi"><small>Potencjał / miesiąc (wszyscy aktywni)</small><b id="k-pot">–</b></div>
+      <div class="kpi"><small>Wartość ważona ryzykiem</small><b id="k-ev">–</b></div>
+      <div class="kpi"><small>Podpisane / miesiąc</small><b id="k-signed">–</b></div>
+      <div class="kpi"><small>W lejku</small><b id="k-count">–</b></div>
+    </section>
+
+    <!-- CFO recommendation -->
+    <section id="reco" class="reco"></section>
+
+    <!-- Ranking -->
+    <section class="board">
+      <h2>Ranking CFO</h2>
+      <p class="note">Wartość ważona = szansa na podpisanie × przychód miesięczny × liczba miesięcy przychodu w horyzoncie (horyzont − czas do podpisania).
+        „Na punkt wysiłku” pokazuje, ile wartości daje każdy punkt pracy. Wszystkie liczby to założenia — kliknij partnera, żeby je zmienić.</p>
+      <div class="table-scroll">
+        <table class="rank-table">
+          <thead><tr>
+            <th>#</th><th>Firma</th><th>Model przychodu</th><th class="r">Przychód / mies.</th><th class="r">Szansa</th>
+            <th class="r">Start za</th><th class="r">Wysiłek</th><th class="r">Dopasowanie</th><th class="r">Wartość ważona</th><th class="r">Na pkt wysiłku</th><th>Status</th>
+          </tr></thead>
+          <tbody id="rank"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pipeline -->
+    <section>
+      <h2>Lejek</h2>
+      <div id="pipeline" class="pipeline"></div>
+    </section>
+  </main>
+
+  <!-- Edit dialog -->
+  <dialog id="edit" class="sheet wide">
+    <button class="close" id="edit-close" aria-label="Zamknij">✕</button>
+    <form id="edit-form" class="edit-grid">
+      <h2 id="edit-title">Partner</h2>
+      <label class="full">Nazwa firmy<input name="name" required></label>
+      <label>Segment<input name="segment"></label>
+      <label>Strona www<input name="website" type="url" placeholder="https://"></label>
+      <label>Osoba kontaktowa<input name="contact_name"></label>
+      <label>E-mail<input name="contact_email" type="email"></label>
+      <label>Telefon<input name="contact_phone"></label>
+      <label>Status<select name="status">
+        <option value="nowy">Nowy</option><option value="kontakt">Pierwszy kontakt</option><option value="rozmowy">Rozmowy</option>
+        <option value="oferta">Oferta wysłana</option><option value="podpisany">Podpisany</option><option value="odrzucony">Odrzucony / nie teraz</option>
+      </select></label>
+      <label class="full">Jak z nimi współpracować (notatka źródłowa)<textarea name="how_to" rows="3"></textarea></label>
+      <label class="full">Co im sprzedajemy<textarea name="our_offer" rows="2"></textarea></label>
+      <label>Model przychodu<input name="revenue_model"></label>
+      <label class="check"><input name="traffic_based" type="checkbox"> Przychód rośnie z ruchem na stronie</label>
+      <fieldset class="full cfo-fields">
+        <legend>Założenia CFO</legend>
+        <label>Przychód / mies. (zł)<input name="monthly_revenue" type="number" min="0" step="50"></label>
+        <label>Szansa na podpisanie (%)<input name="probability" type="number" min="0" max="100" step="5"></label>
+        <label>Miesięcy do podpisania<input name="months_to_close" type="number" min="0" max="60"></label>
+        <label>Wysiłek (1–5)<input name="effort" type="number" min="1" max="5"></label>
+        <label>Dopasowanie (1–5)<input name="fit" type="number" min="1" max="5"></label>
+      </fieldset>
+      <label class="full">Uzasadnienie<textarea name="rationale" rows="3"></textarea></label>
+      <label class="full">Następny krok<textarea name="next_step" rows="2"></textarea></label>
+      <label class="full">Notatki<textarea name="notes" rows="3"></textarea></label>
+      <div class="full edit-actions">
+        <button class="btn" type="submit">Zapisz</button>
+        <button class="btn ghost danger" type="button" id="delete">Usuń</button>
+        <span id="edit-msg" class="form-msg"></span>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="partnerzy.js"></script>
+</body>
+</html>

@@ -5,6 +5,11 @@ const crypto = require("crypto");
 const path = require("path");
 
 const app = express();
+// Express 4 doesn't catch rejected promises from async handlers; route them to the error handler.
+for (const m of ["get", "post", "patch", "delete"]) {
+  const orig = app[m].bind(app);
+  app[m] = (path, ...handlers) => (handlers.length ? orig(path, ...handlers.map(h => (h.length === 4 ? h : (req, res, next) => Promise.resolve(h(req, res, next)).catch(next)))) : orig(path));
+}
 app.set("trust proxy", 1);
 app.use(express.json({ limit: "10kb" }));
 app.use(express.static(path.join(__dirname, "public"), { extensions: ["html"], maxAge: "5m" }));
@@ -140,6 +145,9 @@ app.get("/api/leaderboard", async (req, res) => {
   res.json({ stations, reviewers, totalReviews: all.length });
 });
 
+// Partner pipeline (admin only)
+const partners = require("./partners")(app, () => db);
+
 app.get("/healthz", (req, res) => res.send("ok"));
 
 app.use((err, req, res, next) => {
@@ -150,4 +158,6 @@ app.use((err, req, res, next) => {
 const PORT = process.env.PORT || 3000;
 initDb()
   .catch(err => { console.error("Database init failed, using memory:", err.message); db = null; })
+  .then(() => partners.init())
+  .catch(err => console.error("Partners init failed:", err.message))
   .finally(() => app.listen(PORT, () => console.log(`ŁADUJE.PL on http://localhost:${PORT}`)));
