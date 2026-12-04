@@ -78,6 +78,20 @@
       </div>
     </div>
 
+    <section id="white-glove" class="white-glove">
+      <p class="kicker">// dla operatorów i partnerów</p>
+      <h2>Prawdziwe ceny i obsługa white glove</h2>
+      <p>Na ŁADUJE.PL pokazujemy dziś <b>prawdopodobne ceny</b> — szacowane z publicznych cenników i średnich rynkowych.
+        Jeśli jesteś operatorem stacji, sprzedawcą energii, instalatorem wallboxów lub flotą, możemy zrobić to dokładnie:</p>
+      <ul>
+        <li><b>Ceny na żywo</b> z Twojego systemu (API, OCPI lub plik), zamiast szacunków — z oznaczeniem „Cena potwierdzona”.</li>
+        <li><b>Zweryfikowany profil stacji:</b> moc, złącza, godziny, zdjęcia, dostępność.</li>
+        <li><b>Miejsce w rekomendacjach „Najtaniej” i „Polecane”</b> tam, gdzie Twoja oferta naprawdę jest najlepsza — zawsze oznaczone przejrzyście.</li>
+        <li><b>Obsługa white glove:</b> dedykowany opiekun, wdrożenie po naszej stronie, raporty z ruchu i kliknięć, szybka reakcja na zgłoszenia kierowców.</li>
+      </ul>
+      <a class="btn" id="wg-btn" href="mailto:reklama@laduje.pl?subject=White%20glove%20%E2%80%94%20prawdziwe%20ceny%20na%20LADUJE.PL">Porozmawiajmy: reklama@laduje.pl</a>
+    </section>
+
     <div class="contact">
       <h2>Porozmawiajmy o kampanii</h2>
       <p>Napisz, czym zajmuje się Twoja firma, jaki pakiet Cię interesuje i w jakim regionie chcesz się pokazać. Odpowiemy z cennikiem i wolnymi terminami.</p>
@@ -94,6 +108,7 @@
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
     document.getElementById("contact-btn").addEventListener("click", () => window.ladujeTrack("advertiser_contact"));
+    document.getElementById("wg-btn").addEventListener("click", () => window.ladujeTrack("white_glove_contact"));
   </script>
 </body>
 </html>

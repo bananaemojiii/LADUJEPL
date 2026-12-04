@@ -1,0 +1,173 @@
+{
+ "updated": "2026-11",
+ "note": "Prawdopodobne ceny ad hoc (bez abonamentu), zł/kWh brutto.",
+ "sources": [
+  {
+   "name": "Ranking cen ładowania EV Klub Polska / elektromobilni.pl (listopad 2026), za AutoCentrum.pl",
+   "url": "https://www.autocentrum.pl/publikacje/eksploatacja-auta/ceny-ladowania-publicznego-ranking-operatorow-listopad-2026/"
+  }
+ ],
+ "market": {
+  "ac": 1.98,
+  "dc": 2.63,
+  "hpc": 2.74
+ },
+ "operators": [
+  {
+   "name": "ChargeIn",
+   "match": [
+    "chargein"
+   ],
+   "ac": 1.89,
+   "dc": 2.19,
+   "hpc": 2.39
+  },
+  {
+   "name": "ChargeEuropa",
+   "match": [
+    "chargeeuropa",
+    "charge europa"
+   ],
+   "ac": 1.75,
+   "dc": 2.3,
+   "hpc": null
+  },
+  {
+   "name": "Enefit",
+   "match": [
+    "enefit"
+   ],
+   "ac": 1.98,
+   "dc": 2.38,
+   "hpc": 2.69
+  },
+  {
+   "name": "MOYA energia",
+   "match": [
+    "moya"
+   ],
+   "ac": 1.99,
+   "dc": 2.39,
+   "hpc": 2.49
+  },
+  {
+   "name": "Eleport",
+   "match": [
+    "eleport"
+   ],
+   "ac": 1.99,
+   "dc": 2.39,
+   "hpc": 2.39
+  },
+  {
+   "name": "Lidl",
+   "match": [
+    "lidl"
+   ],
+   "ac": 1.93,
+   "dc": 2.5,
+   "hpc": null
+  },
+  {
+   "name": "Budimex Mobility",
+   "match": [
+    "budimex"
+   ],
+   "ac": 1.96,
+   "dc": 2.4,
+   "hpc": 2.66
+  },
+  {
+   "name": "Polenergia eMobility",
+   "match": [
+    "polenergia"
+   ],
+   "ac": 1.92,
+   "dc": 2.62,
+   "hpc": 2.62
+  },
+  {
+   "name": "ORLEN Charge",
+   "match": [
+    "orlen"
+   ],
+   "ac": 1.95,
+   "dc": 2.69,
+   "hpc": 2.69
+  },
+  {
+   "name": "TAURON",
+   "match": [
+    "tauron"
+   ],
+   "ac": 2.15,
+   "dc": 2.82,
+   "hpc": null
+  },
+  {
+   "name": "GreenWay",
+   "match": [
+    "greenway",
+    "green way"
+   ],
+   "ac": 1.89,
+   "dc": 2.99,
+   "hpc": 2.99
+  },
+  {
+   "name": "Powerdot",
+   "match": [
+    "powerdot",
+    "power dot"
+   ],
+   "ac": 2.47,
+   "dc": 2.99,
+   "hpc": 3.14
+  },
+  {
+   "name": "NOXO",
+   "match": [
+    "noxo"
+   ],
+   "ac": 2.19,
+   "dc": 3.39,
+   "hpc": 3.49
+  },
+  {
+   "name": "Tesla Supercharger",
+   "match": [
+    "tesla"
+   ],
+   "ac": null,
+   "dc": 2.75,
+   "hpc": 2.75
+  },
+  {
+   "name": "IONITY",
+   "match": [
+    "ionity"
+   ],
+   "ac": null,
+   "dc": 3.36,
+   "hpc": 3.36
+  },
+  {
+   "name": "EKOEN",
+   "match": [
+    "ekoen"
+   ],
+   "ac": null,
+   "dc": 2.0,
+   "hpc": 2.0
+  },
+  {
+   "name": "Shell Recharge",
+   "match": [
+    "shell"
+   ],
+   "ac": null,
+   "dc": 2.97,
+   "hpc": 3.49
+  }
+ ]
+}

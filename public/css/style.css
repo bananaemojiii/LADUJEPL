@@ -317,3 +317,23 @@ h2 { font-size: 20px; }
   .results { gap: 20px; }
   .results output { font-size: 28px; }
 }
+
+/* ---------- prices, cheapest, disclaimers ---------- */
+.tag.price { background: rgba(198, 255, 61, .12); color: var(--volt); border-color: rgba(198, 255, 61, .35); font-weight: 600; }
+.tag.price.est { color: #b9c48f; background: transparent; border-style: dashed; }
+.cheapest h2 { color: var(--volt); font-family: var(--pixel); font-weight: 400; font-size: 17px; }
+.price-line { margin: 14px 0 0; font-size: 15px; }
+.price-line b { color: var(--volt); font-size: 18px; }
+.price-line small { display: block; color: var(--muted); margin-top: 2px; }
+.price-disclaimer { margin-top: 14px; padding: 14px 16px; border: 1px dashed var(--line); border-radius: 12px; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+.price-disclaimer p { margin: 0 0 8px; }
+.price-disclaimer p:last-child { margin: 0; }
+.price-disclaimer b { color: var(--ink); }
+.partner-cta { color: var(--ink); }
+.partner-cta a { font-weight: 700; }
+.cheap-badge { font-style: normal; font-family: var(--pixel); font-size: 10px; background: var(--volt); color: var(--volt-ink); padding: 1px 5px; border-radius: 4px; margin-left: 4px; vertical-align: middle; white-space: nowrap; }
+.cheap-badge.alt { background: transparent; color: var(--volt); border: 1px solid var(--volt); }
+.white-glove { background: linear-gradient(135deg, #1a2328, var(--panel)); border: 1px solid var(--punk); border-radius: 18px; padding: 28px; margin: 8px 0 24px; }
+.white-glove h2 { margin: 0 0 10px; font-size: 26px; }
+.white-glove ul { padding-left: 20px; color: #c9ced5; line-height: 1.6; }
+.white-glove li b { color: var(--ink); }

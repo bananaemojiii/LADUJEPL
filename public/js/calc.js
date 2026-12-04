@@ -43,8 +43,10 @@
     { id: "dc150", name: "Stacja DC 150 kW", kw: 150, type: "dc", price: "dc150", eff: 0.95 }
   ];
 
-  // Approximate gross prices (editable by the user)
-  const DEFAULT_PRICES = { home: 1.1, ac: 1.99, dc50: 2.49, dc150: 2.99, pb: 6.2 };
+  // Probable gross prices (editable by the user).
+  // Public stations: Polish market averages, Nov 2026 (EV Klub Polska / elektromobilni.pl ranking): AC 1.98, DC 2.63, HPC 2.74 zł/kWh.
+  // Home: G11 all-in price incl. distribution, 2026 (~0.96–1.10 zł/kWh depending on supplier). Petrol: Pb95 max price, Nov 2026.
+  const DEFAULT_PRICES = { home: 1.05, ac: 1.98, dc50: 2.63, dc150: 2.74, pb: 5.97 };
   const PRESETS = { g11: { home: 1.1 }, g12: { home: 0.7 } };
   const PETROL_L_100KM = 7;
 
@@ -142,14 +144,25 @@
     const c = car(), p = prices();
     el.opts.innerHTML = "";
     let sel = null;
-    for (const o of OPTS) {
-      const r = compute(c, from, to, o, p);
+    const results = OPTS.map(o => compute(c, from, to, o, p));
+    // Cheapest option (ties go to the faster one), and cheapest public station option
+    const best = filter => OPTS.reduce((bi, o, i) => {
+      const r = results[i];
+      if (!r || r.unavailable || !filter(o)) return bi;
+      if (bi < 0) return i;
+      const b = results[bi];
+      return Math.round(r.cost) < Math.round(b.cost) || (Math.round(r.cost) === Math.round(b.cost) && r.hours < b.hours) ? i : bi;
+    }, -1);
+    const cheapestIdx = best(() => true);
+    const publicIdx = best(o => o.price !== "home");
+    for (const [i, o] of OPTS.entries()) {
+      const r = results[i];
       const li = document.createElement("li");
       const disabled = !r || r.unavailable;
       if (o.id === selected && !disabled) sel = { o, r };
       li.className = (o.id === selected ? "on" : "") + (disabled ? " off" : "");
       li.innerHTML = `<label><input type="radio" name="c-opt" value="${o.id}" ${o.id === selected ? "checked" : ""} ${disabled ? "disabled" : ""}>
-        <span class="o-name">${o.name}${r && r.limited ? `<small>auto ładuje maks. ${o.type === "ac" ? c.ac : c.dc} kW</small>` : ""}</span>
+        <span class="o-name">${o.name}${i === cheapestIdx ? ' <em class="cheap-badge">Najtaniej</em>' : ""}${i === publicIdx && i !== cheapestIdx ? ' <em class="cheap-badge alt">Najtaniej na trasie</em>' : ""}${r && r.limited ? `<small>auto ładuje maks. ${o.type === "ac" ? c.ac : c.dc} kW</small>` : ""}</span>
         <span class="o-time">${disabled ? "brak DC" : fmtTime(r.hours)}</span>
         <span class="o-cost">${disabled ? "" : zl(r.cost)}</span></label>`;
       el.opts.appendChild(li);

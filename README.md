@@ -47,6 +47,13 @@ A station is marked "Polecana" (recommended) once it has 3 or more reviews avera
 
 `?region=lubuskie` opens the map on Lubuskie. `?stacja=<id>` opens one station.
 
+## Prices
+- `public/data/prices.json`: **probable** ad-hoc prices per operator (AC / DC / DC 150+) and market averages, from the EV Klub Polska / elektromobilni.pl monthly ranking (Nov 2026). Update monthly. Stations without a known operator show the market average with `*`; stations whose AC/DC type is unknown show a range and are never recommended as cheapest.
+- "💰 Najtaniej" (cheapest) box and "Sortuj: najtańsze" use these prices; the calculator marks the cheapest option.
+- **Real prices from EIPA:** register for free reader access at https://eipa.udt.gov.pl, download `pool.json`, `station.json`, `point.json`, `dynamic.json` into a folder, then run
+  `python3 scripts/eipa_prices.py <folder> public/data/eipa_prices.json`. The site picks the file up automatically and shows matching stations with "✓" (real EIPA price) instead of an estimate. Tested only on sample data in EIPA's documented format, so check the first real run.
+- Partners who want real live prices and white-glove service are sent to `/reklama.html#white-glove`.
+
 ## Station data
 Data © OpenStreetMap contributors (ODbL); the attribution must stay in the footer. Many stations have no power or connector info; these show "moc ?" and "brak danych". Next: merge in **EIPA** (UDT's official registry) for complete power, connector and price data.
 

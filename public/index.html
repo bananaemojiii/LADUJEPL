@@ -88,8 +88,14 @@
       <button type="button" class="btn ghost" data-preset="reset">Przywróć wszystkie</button>
     </div>
     <p id="c-compare" class="compare"></p>
-    <p class="note">Wynik jest szacunkowy. Ceny domyślne to przybliżone stawki brutto, a dane aut są przybliżone. Ceny na stacjach różnią się
-      w zależności od operatora, abonamentu i opłat za postój. Szybkie ładowanie DC zwalnia powyżej 80%, co uwzględniamy w przybliżeniu.</p>
+    <div class="price-disclaimer">
+      <p><b>To prawdopodobne ceny, nie oferta.</b> Domyślne stawki na stacjach to średnie rynkowe z listopada 2026
+        (AC 1,98 · DC 2,63 · DC 150+ 2,74 zł/kWh, <a href="https://www.autocentrum.pl/publikacje/eksploatacja-auta/ceny-ladowania-publicznego-ranking-operatorow-listopad-2026/" target="_blank" rel="noopener">ranking EV Klub Polska / elektromobilni.pl</a>),
+        prąd w domu to typowa cena G11 z dystrybucją, a dane aut są przybliżone. Rzeczywisty koszt zależy od operatora, abonamentu,
+        pory dnia i opłat za postój. Szybkie ładowanie DC zwalnia powyżej 80%, co uwzględniamy w przybliżeniu.</p>
+      <p class="partner-cta">Operatorzy, sprzedawcy energii i instalatorzy: <a href="reklama.html#white-glove">skontaktuj się z nami</a> —
+        podłączymy Wasze prawdziwe ceny i zapewnimy obsługę white glove dla Waszych klientów.</p>
+    </div>
   </section>
 
   <section id="gdzie" class="where">
@@ -115,6 +121,10 @@
       <option>CHAdeMO</option>
       <option>Tesla</option>
     </select>
+    <select id="sort" aria-label="Sortowanie">
+      <option value="">Sortuj: najbliższe / domyślnie</option>
+      <option value="cheap">Sortuj: najtańsze</option>
+    </select>
     <select id="power" aria-label="Moc">
       <option value="0">Dowolna moc</option>
       <option value="22">22 kW+</option>
@@ -135,12 +145,23 @@
     </section>
 
     <aside class="side">
+      <div id="cheapest" class="recommended cheapest" hidden>
+        <h2 id="cheap-title">💰 Najtaniej</h2>
+        <ul id="cheap-list" class="stations compact"></ul>
+      </div>
       <div id="recommended" class="recommended" hidden>
         <h2>★ Polecane</h2>
         <ul id="rec-list" class="stations compact"></ul>
       </div>
       <h2 id="lista">Stacje <small id="count"></small></h2>
       <ul id="stations" class="stations"></ul>
+      <div class="price-disclaimer">
+        <p><b>Ceny są prawdopodobne, nie gwarantowane.</b> Szacujemy je na podstawie publicznych cenników operatorów
+          (ranking EV Klub Polska / elektromobilni.pl, listopad 2026) — stawki ad hoc, bez abonamentu. Ceny oznaczone * to średnia rynkowa,
+          gdy nie znamy cennika operatora. Rzeczywista cena zależy od stacji, pory dnia i abonamentu — sprawdź ją w aplikacji operatora.</p>
+        <p class="partner-cta">Jesteś operatorem lub partnerem? <a href="reklama.html#white-glove">Skontaktuj się z nami</a> —
+          pokażemy Twoje prawdziwe ceny na żywo i zapewnimy obsługę white glove dla Twoich stacji.</p>
+      </div>
       <a class="ad ad-box house-ad" data-ad-slot="sidebar" href="reklama.html">
         <strong>Masz stację, wallbox lub usługę dla EV?</strong>
         <span>Wyróżnij ją na ŁADUJE.PL</span>
